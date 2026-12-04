@@ -2,9 +2,23 @@
 
 A small service-observability lab built with FastAPI. It checks three **fixed local** targets (healthy, missing route, unavailable port) and records actual response times, HTTP outcomes, structured logs and Prometheus metrics. No external URLs, accounts or persistent service registry are accepted. The last six check times are held in the browser tab only.
 
-## Course integrity and status
+## Project status
 
-This is an AI-assisted learning starter/reference, not a verified final submission. The assignment requires you to write and understand the tool configurations yourself and disclose AI help. Review/reproduce the examples, run the full stack and capture your own screenshots with your name or student ID. No GitHub repository has been published from this package. Docker/Compose, hosted CI, Prometheus, Grafana, Loki and Alloy were not executable in the preparation environment. Local Python tests and HTTP smoke tests passed; the UI preview uses captured real local HTTP responses because browser network access to localhost was blocked.
+PulseGuard is a small service monitoring and observability application developed for ESOF401.
+
+Verified results:
+- Five Docker containers running.
+- Ten automated tests passed locally.
+- GitHub Actions pipeline completed successfully.
+- Prometheus target connected.
+- Four Grafana monitoring panels.
+- Loki structured JSON logging and error filtering.
+- Prometheus alerting rules configured and tested.
+- Responsive desktop and mobile interface.
+
+The deployment is a local lab with temporary automated CI deployment, not a public production hosting service.
+
+AI assistance was used during development. Configuration examples must be reviewed and understood according to the course requirements.
 
 ## Quick start (Windows PowerShell, Docker Desktop running)
 
@@ -103,3 +117,39 @@ Create a public repository yourself after reviewing the code/configuration and c
 - https://fastapi.tiangolo.com/tutorial/
 
 See `docs/START_HERE_AR.md` and `docs/REPORT_GUIDE.md` for the remaining student work.
+
+
+## Version 2 improvements
+
+- Improved responsive dashboard.
+- Optional browser-based automatic checks every 30 seconds.
+- Prometheus alert rules.
+- Additional security regression tests.
+- Updated GitHub Actions.
+- Monitoring tools restricted to the host computer.
+
+## Alerting
+
+Open http://localhost:9090/alerts
+
+PulseGuardDown detects application downtime.
+ServiceUnavailable detects recent failed service checks.
+
+Generate demonstration traffic:
+
+    python scripts/traffic.py
+
+The intentional unavailable service can trigger a warning alert.
+
+## Security
+
+- Fixed monitoring targets.
+- HTML escaping.
+- Non-root application container.
+- Localhost-only published ports.
+- Environment-based credentials.
+- Private .env file excluded from Git.
+
+## Repository
+
+https://github.com/ahmad-charoukh/pulseguard

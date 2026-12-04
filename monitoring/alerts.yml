@@ -1,0 +1,17 @@
+groups:
+  - name: pulseguard_alerts
+    rules:
+      - alert: PulseGuardDown
+        expr: up{job="pulseguard"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "PulseGuard application is down"
+
+      - alert: ServiceUnavailable
+        expr: increase(pulseguard_checks_total{outcome="unreachable"}[5m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "An unavailable service was detected"

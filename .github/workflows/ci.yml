@@ -1,26 +1,35 @@
 name: Build, test, package and smoke deploy
+
 on:
   push:
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
       - name: Build - install dependencies and compile
         run: |
           pip install -r requirements.txt -r requirements-dev.txt
           python -m compileall -q app
+
       - name: Test
         run: python -m pytest -q
+
       - name: Package
         run: docker build -t pulseguard:ci .
+
       - name: Deploy to temporary CI environment and verify
         run: |
           docker run -d --name pulseguard-ci -p 127.0.0.1:8000:8000 pulseguard:ci
@@ -31,6 +40,7 @@ jobs:
           curl --fail http://127.0.0.1:8000/health
           curl --fail http://127.0.0.1:8000/api/checks
           curl --fail http://127.0.0.1:8000/metrics | grep pulseguard_http_requests_total
+
       - name: Cleanup and logs
         if: always()
         run: |

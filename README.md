@@ -1,5 +1,7 @@
 # PulseGuard | ESOF401
 
+[![CI/CD](https://github.com/ahmad-charoukh/pulseguard/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmad-charoukh/pulseguard/actions/workflows/ci.yml)
+
 A small service-observability lab built with FastAPI. It checks three **fixed local** targets (healthy, missing route, unavailable port) and records actual response times, HTTP outcomes, structured logs and Prometheus metrics. No external URLs, accounts or persistent service registry are accepted. The last six check times are held in the browser tab only.
 
 ## Project status
@@ -22,7 +24,10 @@ AI assistance was used during development. Configuration examples must be review
 
 ## Quick start (Windows PowerShell, Docker Desktop running)
 
-Open the extracted `PulseGuard` folder in VS Code. Open a PowerShell terminal in that folder.
+Clone the repository and open it in your terminal.
+
+    git clone https://github.com/ahmad-charoukh/pulseguard.git
+    cd pulseguard
 
 ```powershell
 Copy-Item .env.example .env
@@ -43,7 +48,7 @@ docker compose ps
 - Prometheus targets: http://localhost:9090/targets (look for UP)
 - Grafana dashboard: http://localhost:3000/d/pulseguard (local anonymous viewer enabled; administrator login uses your own `.env` password)
 
-Click **Run health checks** several times. One success and two intentional failures are expected. To produce sustained metrics, use `py -3 scripts/traffic.py` or repeat checks manually, then allow at least two scrapes. In Grafana select the last 15 minutes. For the bonus, log in as admin (or a user with Explore access), choose Explore → Loki, and run:
+Click **Run health checks** several times. One success and two intentional failures are expected. To produce sustained metrics, use `py -3 scripts/traffic.py` or repeat checks manually, then allow at least two scrapes. In Grafana select the last 15 minutes. For the bonus, log in as admin (or a user with Explore access), choose Explore > Loki, and run:
 
 ```logql
 {job="pulseguard"}
@@ -93,7 +98,7 @@ flowchart TD
   L --> V
 ```
 
-## GitHub Actions (student step)
+## CI/CD Pipeline
 
 Create a public repository yourself after reviewing the code/configuration and checking for private information. Push only project files, not your report/cover/student data or private screenshots. `.github/workflows/ci.yml` installs dependencies, compiles Python, runs pytest, builds an image, runs a temporary container and verifies endpoints. The temporary CI deployment is not a permanent public production host. Open the Actions tab and capture your own successful run. A registry push is optional and is not implemented.
 
@@ -119,7 +124,7 @@ Create a public repository yourself after reviewing the code/configuration and c
 See `docs/START_HERE_AR.md` and `docs/REPORT_GUIDE.md` for the remaining student work.
 
 
-## Version 2 improvements
+## Project Features
 
 - Improved responsive dashboard.
 - Optional browser-based automatic checks every 30 seconds.

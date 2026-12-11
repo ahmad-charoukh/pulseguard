@@ -4,6 +4,16 @@
 
 A small service-observability lab built with FastAPI. It checks three **fixed local** targets (healthy, missing route, unavailable port) and records actual response times, HTTP outcomes, structured logs and Prometheus metrics. No external URLs, accounts or persistent service registry are accepted. The last six check times are held in the browser tab only.
 
+
+## Project Team
+
+| Team member | Responsibilities |
+| --- | --- |
+| [Ahmad Charoukh](https://github.com/ahmad-charoukh) | Application development, Docker, CI/CD and repository maintenance |
+| [HİBE ALSALIH](https://github.com/Hiba-a12) | Functional testing, monitoring verification and log analysis |
+
+Both team members are responsible for understanding and demonstrating the system.
+
 ## Project status
 
 PulseGuard is a small service monitoring and observability application developed for ESOF401.
